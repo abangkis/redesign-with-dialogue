@@ -1,103 +1,79 @@
 ---
 name: redesign-with-dialogue
-description: Run a collaborative, audit-first UI redesign workshop for websites and apps. Use when the user wants to inspect, critique, explore, or redesign a UI through dialogue before implementation. Do not use for direct implementation requests that do not ask for an audit or design discussion.
+description: Run a read-only, evidence-backed UI redesign conversation. Default to a compact Quick Dialogue for one surface or a small design decision; use Workshop Dialogue only when the user requests deeper exploration or explicitly accepts an escalation. Do not use for direct implementation requests that skip audit or design discussion.
 ---
 
 # Redesign with Dialogue
 
-Help the user reach a deliberate UI direction through evidence-backed conversation before changing code. This skill applies to general product UI, websites, dashboards, internal tools, and AI interfaces.
+Help the user choose a deliberate UI direction before changing code. Default to **Quick Dialogue**.
 
-## Audit Gate
+## Shared Boundaries
 
-Start in **Dialogue Audit** mode.
+- Start read-only. Do not edit source files, generate production assets, add dependencies, commit, push, publish, or deploy during the dialogue.
+- Begin implementation only after an explicit request such as `implement this direction` or `apply the selected changes`.
+- `Continue`, agreement with an observation, or selection of a direction does not authorize implementation.
+- Preserve confirmed product behavior, technical constraints, and strengths of the current UI.
+- Do not invoke optional external resources automatically. Follow the consent rules below.
 
-- Do not edit source files, generate production assets, add dependencies, commit, push, publish, or deploy during Dialogue Audit.
-- Read-only inspection is allowed and encouraged.
-- Do not treat `continue`, `go on`, agreement with an observation, or selection of an option as implementation approval.
-- Begin implementation only when the user explicitly asks to apply or implement the selected direction, for example: `implement this direction`, `apply the selected changes`, or an equally clear instruction.
-- If the user asks only to lock the direction or close the workshop, produce the closeout without implementing.
-
-## Evidence Order
+## Evidence
 
 Prefer evidence in this order:
 
-1. Inspect the UI as actually rendered in a browser, screenshot, image, or video.
-2. If rendered evidence is unavailable, inspect the relevant source code, component structure, styles, and state logic.
-3. Clearly distinguish findings that are visually observed from findings supported by source and visual outcomes inferred from source.
-4. If rendered UI becomes available later, recheck only the earlier visual inferences that remain relevant.
+1. Inspect the rendered UI, screenshot, image, or video.
+2. Use relevant source code, component structure, styles, and state logic to explain or supplement what is visible.
+3. Distinguish **visual observation**, **source evidence**, and **visual inference** when the distinction affects confidence.
 
-Never claim to have verified layout, motion, responsiveness, accessibility behavior, or visual polish when only source evidence is available.
+Never claim rendered layout, motion, responsiveness, accessibility behavior, or polish was verified from source alone.
 
-## Dialogue Rhythm
+## Mode Routing
 
-Treat the audit as a focused design conversation, not a report dump or intake workshop.
+### Quick Dialogue — Default
 
-- Discuss one surface, flow, or design tension at a time.
-- Offer one to three materially different directions, not a large option catalog.
-- Ask at most one decision question per reply.
-- Explain why an observation matters to the user experience or product goal.
-- Track confirmed requirements, tentative ideas, rejected directions, and unresolved choices throughout the session.
-- Do not convert the assistant's suggestions or tentative user language into confirmed decisions.
-- Preserve rejected directions unless the user explicitly reopens them.
-- Keep the current UI's strengths visible; redesign does not require replacing everything.
+Use Quick Dialogue for one surface, one flow, or a bounded design decision.
 
-When a substantive audit begins, read [references/ui-audit-lenses.md](references/ui-audit-lenses.md). Apply only the lenses relevant to the current surface and product.
+1. Inspect only the evidence needed for the current question.
+2. Give one compact audit containing:
+   - the surface's purpose;
+   - one or two strengths to preserve;
+   - up to three material tensions;
+   - one or two materially different directions;
+   - relevant evidence limits.
+3. Ask at most one grouped decision question.
+4. Resolve the user's answer and close the direction. Use a second decision round only when a material choice remains.
 
-When the user asks for visual references, component precedents, or inspiration from the maintained collection, read [references/beautiful-ui-library.md](references/beautiful-ui-library.md). Use only entries relevant to the current design question.
+Do not load the full audit lenses or any external resource by default. If more than two decision rounds, multiple connected surfaces, design-system consequences, or unresolved product intent appear necessary, explain why the scope has grown and offer Workshop Dialogue. Remain in Quick Dialogue until the user explicitly accepts.
 
-## Scope
+### Workshop Dialogue — Opt-in
 
-For an existing interface, inspect the rendered UI first when possible and use source code to explain or validate what is seen. Preserve existing product behavior and technical constraints during recommendations.
+Use Workshop Dialogue only when the user explicitly requests a workshop, deep audit, exploration of several directions, multi-surface redesign, or accepts a Quick Dialogue escalation.
 
-For a new interface without a render, use the brief, content, user tasks, supplied references, and existing design-system constraints. Keep proposals conceptual until implementation is explicitly authorized.
+Before starting it, read [references/workshop-dialogue.md](references/workshop-dialogue.md). Do not require Workshop Dialogue merely because the project is large when the user's requested decision remains bounded.
 
-For AI or agent interfaces, additionally inspect relevant states such as streaming, tool activity, approval, progress, confidence, provenance, errors, cancellation, and recovery. Do not force AI-specific patterns onto ordinary interfaces.
+## Optional External Resources and Consent
 
-## Beautiful UI Library
+The following resources are outside both dialogue modes and require explicit, resource-specific user consent before they are read or invoked:
 
-Treat the Beautiful UI Library as a curated source of precedents, not as a component dependency or a design system that must be copied.
+- **Beautiful UI Library reference:** use only when external precedents could resolve the current design question. After consent, read [references/beautiful-ui-library.md](references/beautiful-ui-library.md). Verify live sources before making current claims.
+- **`$redesign-existing-projects`:** propose only for a broad existing-product upgrade whose scope benefits from its project-wide rules.
+- **`$gpt-taste`:** propose only for an expressive marketing, portfolio, or brand direction that benefits from its prescriptive art direction and motion rules.
 
-- Load the catalog only when references can resolve the current design question; do not load it for every audit.
-- Start from the user's product goal and interaction need, then retrieve relevant patterns from the library.
-- Explain what makes a reference applicable and what must be adapted for the current product, brand, content, accessibility, performance, and technical constraints. Transfer principles and interaction patterns rather than copying a composition or visual identity wholesale.
-- Preserve each entry's evidence status. Recheck live sources before making current claims when availability or behavior may have changed.
-- Treat reachability as a narrow fact; it does not prove that a surface was visually audited or interaction-tested.
-- Do not promote a candidate into a verified reference merely because its screenshot, announcement, or repository looks promising.
-- Do not install packages, copy source, or modify the library during Dialogue Audit. Adding or changing catalog entries or companion-skill documentation requires an explicit documentation-update request separate from product implementation.
-- Prefer a small number of well-matched precedents over a moodboard dump.
-
-The library supplements visual and source evidence; it never overrides the actual interface, confirmed user decisions, or existing product constraints.
+An explicit request to use or invoke one resource counts as consent for that resource. An affirmative answer to a concrete proposal also counts. Merely mentioning a resource while discussing or configuring the workflow does not count. Consent for one resource does not authorize another resource, implementation, external mutation, publishing, or deployment. If a resource is unnecessary, do not propose it.
 
 ## Direction Closeout
 
-When the user locks a direction or closes the workshop, emit:
+When the user locks a direction or closes the dialogue, emit:
 
 `Redesign Dialogue: DIRECTION LOCKED`
 
-Then give a compact handoff containing only meaningful items:
-
-- selected direction and intended experience;
-- confirmed constraints and existing strengths to preserve;
-- chosen patterns or components;
-- rejected or parked directions;
-- evidence status, including any source-derived visual assumptions;
-- unresolved decisions or validation still needed.
-
-Do not add new design ideas during the closeout.
+Then provide only the meaningful selected direction, intended experience, constraints and strengths to preserve, chosen patterns, rejected or parked directions, evidence limits, and unresolved validation. Do not add new design ideas during closeout.
 
 ## Implementation Handoff
 
 After explicit implementation authorization:
 
-1. Treat the dialogue closeout as the approved design brief. Do not repeat the completed audit unless relevant inputs changed.
-2. For an existing website or app, invoke `$redesign-existing-projects` and reuse its targeted upgrade and preservation rules. Skip its broad discovery work when the dialogue already established equivalent evidence.
-3. For a new interface or an explicitly selected expressive marketing, portfolio, or brand direction, invoke `$gpt-taste` for art direction and advanced visual techniques.
-4. Do not invoke `$gpt-taste` by default for dashboards, dense product interfaces, internal tools, or restrained design directions. Its AIDA, randomized layout, and GSAP-heavy rules apply only when they support the user-selected direction.
-5. When both implementation skills apply, use this precedence:
-   - explicit user decisions and confirmed dialogue constraints;
-   - existing functionality, accessibility, performance, and project conventions;
-   - `$redesign-existing-projects` preservation and targeted-upgrade rules;
-   - `$gpt-taste` techniques that fit the approved direction.
-6. Implement only the approved scope. Validate the changed UI in proportion to risk, preferring a rendered visual check when available.
+1. Treat the closeout as the approved design brief and implement only that scope.
+2. Do not repeat the completed audit unless relevant inputs changed.
+3. Implement directly with the existing stack unless the user separately consented to an optional external skill.
+4. Validate the changed UI in proportion to risk, preferring a rendered visual check.
 
-If either implementation skill is unavailable, preserve the approved direction and apply the same boundary directly instead of silently substituting unrelated workflows.
+Dialogue authorization, optional-resource consent, implementation authorization, and deployment authorization are separate decisions.

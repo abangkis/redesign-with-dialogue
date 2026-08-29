@@ -1,6 +1,6 @@
 interface:
   display_name: "Redesign With Dialogue"
-  short_description: "Audit-first collaborative UI redesign"
-  default_prompt: "Use $redesign-with-dialogue to audit this interface with me before changing code."
+  short_description: "Quick-first collaborative UI redesign"
+  default_prompt: "Use $redesign-with-dialogue to run a Quick Dialogue audit of this interface before changing code."
 policy:
   allow_implicit_invocation: true

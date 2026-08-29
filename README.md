@@ -1,43 +1,71 @@
 # Redesign With Dialogue
 
-Redesign With Dialogue is an audit-first Codex skill for collaboratively improving websites and apps before implementation begins. It starts from the rendered interface when possible, falls back to source code when needed, and keeps observations, source evidence, and visual inference clearly separated.
+Redesign With Dialogue is a read-only, evidence-backed Codex skill for choosing a UI direction before changing code. It defaults to a compact **Quick Dialogue** and expands into **Workshop Dialogue** only when the user asks for deeper exploration or accepts an escalation.
 
-The skill is intentionally general-purpose: it can guide product interfaces, dashboards, utilities, content sites, portfolios, marketing pages, and AI or agent experiences without assuming that every UI needs the same visual language.
+It works with websites, product interfaces, dashboards, internal tools, content sites, and AI or agent experiences. Rendered evidence is preferred; source evidence and visual inference remain clearly distinguished when a render is unavailable.
 
-## What It Does
+## Dialogue Modes
 
-- Audits the current UI before proposing implementation.
-- Uses a visual-first workflow, with source-first fallback when no rendered surface is available.
-- Explores one surface at a time through a focused design dialogue.
-- Offers one to three distinct directions instead of silently choosing a style.
-- Tracks confirmed, tentative, rejected, and unresolved design decisions.
-- Retrieves relevant precedents from a maintained Beautiful UI Library without treating them as mandatory styles or dependencies.
-- Stops at an explicit direction lock and produces an implementation-ready handoff.
-- Routes approved implementation to compatible companion skills when appropriate.
+### Quick Dialogue — Default
 
-## Beautiful UI Library
+Quick Dialogue is intended for daily use: one surface, one flow, or one bounded design decision.
 
-The skill includes a curated reference library for visual and interaction precedents. It is used selectively during the audit when the user asks for examples, inspiration, or comparable component patterns.
+It produces a compact audit with:
 
-Each catalog entry records:
+- the purpose of the surface;
+- one or two strengths to preserve;
+- up to three material tensions;
+- one or two distinct directions;
+- relevant evidence limits;
+- at most one grouped decision question per response.
 
-- what the reference is useful for;
-- notable patterns worth studying;
-- evidence status and last verification date;
-- adaptation, accessibility, performance, and implementation caveats.
+Quick Dialogue normally closes the direction within one or two decision rounds. If the work grows into multiple connected surfaces, design-system consequences, or unresolved product intent, Codex may propose Workshop Dialogue. The mode does not change until the user explicitly accepts.
 
-The initial catalog includes [Beautiful UI](https://www.beautifului.dev/) for AI-native interaction primitives and [ThreeUI](https://threeui.com/) for expressive Three.js/WebGL components. References guide the dialogue; they are not automatically installed or copied into a project.
+### Workshop Dialogue — Opt-in
 
-## Design Boundary
+Workshop Dialogue supports deep audits, multi-surface redesigns, and comparison of several design directions. It tracks confirmed, tentative, rejected, and unresolved decisions while applying only the audit lenses relevant to the current product question.
 
-Invoking this skill does not authorize source edits. The dialogue remains in audit and recommendation mode until the user explicitly approves implementation.
+Invoke it directly or accept an escalation from Quick Dialogue:
 
-The implementation handoff can reuse:
+```text
+$redesign-with-dialogue
 
-- `$redesign-existing-projects` for upgrading an existing website or app while preserving functionality.
-- `$gpt-taste` for expressive marketing, portfolio, editorial, or brand-led directions where its typography, layout, and motion rules fit the chosen concept.
+Run Workshop Dialogue for the onboarding and first-run experience. Do not change code.
+```
 
-These companion skills are optional during the audit itself.
+## Read-only Boundary
+
+Starting either dialogue mode does not authorize source edits, production assets, dependencies, commits, publishing, or deployment. Agreement, `continue`, or selecting a direction is not implementation approval.
+
+Implementation begins only after a clear request such as:
+
+```text
+Implement the locked direction.
+```
+
+The approved closeout becomes the implementation brief. Codex implements that bounded scope directly with the existing stack unless the user separately consents to an optional external skill.
+
+## Optional External Resources
+
+These resources are outside both dialogue modes and are never loaded automatically:
+
+- **Beautiful UI Library** — a maintained reference catalog for UI and interaction precedents.
+- **`$redesign-existing-projects`** — a companion skill for broad upgrades to an existing product.
+- **`$gpt-taste`** — a companion skill for expressive marketing, portfolio, editorial, or brand-led directions.
+
+Each resource requires explicit, resource-specific consent before it is read or invoked. Asking directly to use a resource counts as consent for that resource. Saying yes to a concrete proposal also counts. Merely mentioning a resource while discussing the workflow does not.
+
+Consent for one resource does not authorize another resource, implementation, publishing, or deployment.
+
+## Quick Start
+
+```text
+$redesign-with-dialogue
+
+Run a Quick Dialogue audit of this interface. Stop after the direction is locked.
+```
+
+The skill follows the user's language and conversational tone.
 
 ## Install
 
@@ -56,18 +84,6 @@ Alternatively, copy this repository into:
 
 Start a new Codex task after installation so the skill catalog refreshes.
 
-## Use
-
-Invoke the skill explicitly with a URL, screenshot, or project:
-
-```text
-$redesign-with-dialogue
-
-Audit this interface with me. Stop after recommendations and do not edit code yet.
-```
-
-The discussion may be written in any language. The skill matches the user's language and conversational tone.
-
 ## Structure
 
 ```text
@@ -77,7 +93,8 @@ redesign-with-dialogue/
 |   `-- openai.yaml
 |-- references/
 |   |-- beautiful-ui-library.md
-|   `-- ui-audit-lenses.md
+|   |-- ui-audit-lenses.md
+|   `-- workshop-dialogue.md
 |-- .gitattributes
 |-- LICENSE
 `-- README.md
