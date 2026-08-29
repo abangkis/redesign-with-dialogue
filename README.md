@@ -11,8 +11,22 @@ The skill is intentionally general-purpose: it can guide product interfaces, das
 - Explores one surface at a time through a focused design dialogue.
 - Offers one to three distinct directions instead of silently choosing a style.
 - Tracks confirmed, tentative, rejected, and unresolved design decisions.
+- Retrieves relevant precedents from a maintained Beautiful UI Library without treating them as mandatory styles or dependencies.
 - Stops at an explicit direction lock and produces an implementation-ready handoff.
 - Routes approved implementation to compatible companion skills when appropriate.
+
+## Beautiful UI Library
+
+The skill includes a curated reference library for visual and interaction precedents. It is used selectively during the audit when the user asks for examples, inspiration, or comparable component patterns.
+
+Each catalog entry records:
+
+- what the reference is useful for;
+- notable patterns worth studying;
+- evidence status and last verification date;
+- adaptation, accessibility, performance, and implementation caveats.
+
+The initial catalog includes [Beautiful UI](https://www.beautifului.dev/) for AI-native interaction primitives and [ThreeUI](https://threeui.com/) for expressive Three.js/WebGL components. References guide the dialogue; they are not automatically installed or copied into a project.
 
 ## Design Boundary
 
@@ -62,6 +76,7 @@ redesign-with-dialogue/
 |-- agents/
 |   `-- openai.yaml
 |-- references/
+|   |-- beautiful-ui-library.md
 |   `-- ui-audit-lenses.md
 |-- .gitattributes
 |-- LICENSE

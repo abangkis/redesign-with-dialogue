@@ -43,6 +43,8 @@ Treat the audit as a focused design conversation, not a report dump or intake wo
 
 When a substantive audit begins, read [references/ui-audit-lenses.md](references/ui-audit-lenses.md). Apply only the lenses relevant to the current surface and product.
 
+When the user asks for visual references, component precedents, or inspiration from the maintained collection, read [references/beautiful-ui-library.md](references/beautiful-ui-library.md). Use only entries relevant to the current design question.
+
 ## Scope
 
 For an existing interface, inspect the rendered UI first when possible and use source code to explain or validate what is seen. Preserve existing product behavior and technical constraints during recommendations.
@@ -50,6 +52,21 @@ For an existing interface, inspect the rendered UI first when possible and use s
 For a new interface without a render, use the brief, content, user tasks, supplied references, and existing design-system constraints. Keep proposals conceptual until implementation is explicitly authorized.
 
 For AI or agent interfaces, additionally inspect relevant states such as streaming, tool activity, approval, progress, confidence, provenance, errors, cancellation, and recovery. Do not force AI-specific patterns onto ordinary interfaces.
+
+## Beautiful UI Library
+
+Treat the Beautiful UI Library as a curated source of precedents, not as a component dependency or a design system that must be copied.
+
+- Load the catalog only when references can resolve the current design question; do not load it for every audit.
+- Start from the user's product goal and interaction need, then retrieve relevant patterns from the library.
+- Explain what makes a reference applicable and what must be adapted for the current product, brand, content, accessibility, performance, and technical constraints. Transfer principles and interaction patterns rather than copying a composition or visual identity wholesale.
+- Preserve each entry's evidence status. Recheck live sources before making current claims when availability or behavior may have changed.
+- Treat reachability as a narrow fact; it does not prove that a surface was visually audited or interaction-tested.
+- Do not promote a candidate into a verified reference merely because its screenshot, announcement, or repository looks promising.
+- Do not install packages, copy source, or modify the library during Dialogue Audit. Adding or changing catalog entries or companion-skill documentation requires an explicit documentation-update request separate from product implementation.
+- Prefer a small number of well-matched precedents over a moodboard dump.
+
+The library supplements visual and source evidence; it never overrides the actual interface, confirmed user decisions, or existing product constraints.
 
 ## Direction Closeout
 
@@ -84,4 +101,3 @@ After explicit implementation authorization:
 6. Implement only the approved scope. Validate the changed UI in proportion to risk, preferring a rendered visual check when available.
 
 If either implementation skill is unavailable, preserve the approved direction and apply the same boundary directly instead of silently substituting unrelated workflows.
-
