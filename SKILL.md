@@ -25,6 +25,8 @@ Prefer evidence in this order:
 
 Never claim rendered layout, motion, responsiveness, accessibility behavior, or polish was verified from source alone.
 
+When a surface represents asynchronous or background work, inspect the material states and transitions supported by the available evidence. Keep source content, derived or AI-generated output, and system status or provenance meaningfully distinct.
+
 ## Mode Routing
 
 ### Quick Dialogue — Default
@@ -33,7 +35,7 @@ Use Quick Dialogue for one surface, one flow, or a bounded design decision.
 
 1. Inspect only the evidence needed for the current question.
 2. Give one compact audit containing:
-   - the surface's purpose;
+   - the surface's purpose and responsibility: what it owns, what it projects, and what it can trigger;
    - one or two strengths to preserve;
    - up to three material tensions;
    - one or two materially different directions;
@@ -81,6 +83,6 @@ After explicit implementation authorization:
 1. Treat the closeout as the approved design brief and implement only that scope.
 2. Do not repeat the completed audit unless relevant inputs changed.
 3. Implement directly with the existing stack unless the user separately consented to an optional external skill.
-4. Validate the changed UI in proportion to risk, preferring a rendered visual check.
+4. Validate the changed UI in proportion to risk. When feasible, check representative changed states and responsive variants in the actual rendered runtime, and distinguish source or build evidence from live-runtime verification.
 
 Dialogue authorization, optional-resource consent, implementation authorization, and deployment authorization are separate decisions.

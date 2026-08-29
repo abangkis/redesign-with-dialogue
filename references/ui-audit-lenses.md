@@ -14,6 +14,8 @@ State the evidence level when it affects confidence or when a recommendation dep
 
 Determine what the surface helps the user understand, decide, or complete. Check whether the primary action, supporting information, and next step are obvious. A visually attractive screen can still fail when hierarchy does not match user intent.
 
+Identify the surface's responsibility boundary: what it owns, what it merely projects from another process, and which actions it can trigger. Do not move domain or background-process responsibility into the presentation layer merely because the UI displays or controls it.
+
 ## Hierarchy and Composition
 
 Inspect focal point, reading order, grouping, whitespace, alignment, density, and responsive structure. Look for generic repeated card grids, unnecessary containers, accidental symmetry, dead space, and visual competition. Preserve composition that already supports the task well.
@@ -22,6 +24,8 @@ Inspect focal point, reading order, grouping, whitespace, alignment, density, an
 
 Inspect type roles, scale, line length, wrapping, rhythm, contrast, data formatting, and the specificity of copy. Flag generic filler, vague labels, placeholder language, or hierarchy created only through font size. Do not replace typography merely for novelty.
 
+When relevant, keep authored or source content, derived summaries, AI-generated output, and system status or provenance visually and semantically distinct.
+
 ## Color, Surfaces, and Identity
 
 Inspect palette coherence, accent discipline, contrast, depth, borders, shadows, textures, and consistency with brand intent. Distinguish a deliberately restrained interface from one that is simply unfinished. Avoid treating fashionable effects as automatic improvements.
@@ -29,6 +33,8 @@ Inspect palette coherence, accent discipline, contrast, depth, borders, shadows,
 ## Interaction and State Coverage
 
 Inspect affordances, hover, pressed, focus, disabled, loading, empty, success, error, cancellation, and recovery states relevant to the flow. For AI interfaces, additionally consider streaming, thinking, tool activity, approval, progress, confidence, provenance, and proposed changes.
+
+For asynchronous or background work, inspect the material transitions among states such as pending, deferred, unavailable, failed, retrying, and ready. Do not infer the complete experience from a single happy-path render, and do not require states that the product does not actually have.
 
 ## Accessibility and Input
 
