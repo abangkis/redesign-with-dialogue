@@ -21,6 +21,8 @@ It produces a compact audit with:
 
 Quick Dialogue normally closes the direction within one or two decision rounds. If the work grows into multiple connected surfaces, design-system consequences, or unresolved product intent, Codex may propose Workshop Dialogue. The mode does not change until the user explicitly accepts.
 
+A direction is locked only after the user explicitly confirms it as final, asks to lock it, or asks to close the dialogue. A provisional preference, agreement with an observation, or `continue` does not count as confirmation. If the intent is ambiguous, the direction remains tentative until Codex asks one concise confirmation question.
+
 ### Workshop Dialogue — Opt-in
 
 Workshop Dialogue supports deep audits, multi-surface redesigns, and comparison of several design directions. It tracks confirmed, tentative, rejected, and unresolved decisions while applying only the audit lenses relevant to the current product question.
@@ -44,6 +46,8 @@ Implement the locked direction.
 ```
 
 The approved closeout becomes the implementation brief. Codex implements that bounded scope directly with the existing stack unless the user separately consents to an optional external skill.
+
+Closeouts stay proportional to the decision. A bounded Quick Dialogue records only the selected direction, constraints or strengths to preserve, and any relevant unresolved validation. Workshop or multi-surface closeouts may also record chosen patterns, parked or rejected directions, and evidence limits. Empty categories are omitted.
 
 ## Optional External Resources
 

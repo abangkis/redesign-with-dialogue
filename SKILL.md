@@ -61,11 +61,18 @@ An explicit request to use or invoke one resource counts as consent for that res
 
 ## Direction Closeout
 
-When the user locks a direction or closes the dialogue, emit:
+Emit the following marker only when the user explicitly confirms the selected direction as final, asks to lock it, or asks to close the dialogue:
 
 `Redesign Dialogue: DIRECTION LOCKED`
 
-Then provide only the meaningful selected direction, intended experience, constraints and strengths to preserve, chosen patterns, rejected or parked directions, evidence limits, and unresolved validation. Do not add new design ideas during closeout.
+Agreement with an observation, choosing a provisional preference, or saying `continue` does not lock the direction. If the user's intent is ambiguous, keep the direction tentative and ask one concise confirmation question.
+
+Keep the closeout proportional:
+
+- For a bounded decision, provide only the selected direction, constraints or strengths to preserve, and unresolved validation when relevant.
+- For Workshop Dialogue or a multi-surface direction, additionally include relevant chosen patterns, rejected or parked directions, and evidence limits.
+
+Omit categories that contain no meaningful information. Do not add new design ideas during closeout.
 
 ## Implementation Handoff
 
